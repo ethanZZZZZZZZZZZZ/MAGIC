@@ -1,0 +1,161 @@
+{
+  "dataset": "houston",
+  "data_root": "data/houston2013",
+  "base_run": null,
+  "seed": 1993,
+  "backbone_init": {
+    "seed": 1993,
+    "ffn_num": 64,
+    "vpt_num": 100
+  },
+  "base_training": {
+    "epochs": 45,
+    "lr": 0.001,
+    "head_lr": 0.003,
+    "schedule_epochs": 90
+  },
+  "task_sizes": [
+    6,
+    3,
+    3,
+    3
+  ],
+  "batch_size": 64,
+  "replay_batch_size": 32,
+  "eval_batch_size": 256,
+  "betas": [
+    0.9,
+    0.98
+  ],
+  "weight_decay": 0.0005,
+  "replay_bytes": 16777216,
+  "B_weight": 0.0,
+  "C_weight": 0.0,
+  "diagnostic_every": 15,
+  "replay_enabled": true,
+  "replay_classification": true,
+  "memory_per_class": null,
+  "fixed_stages": [
+    {
+      "stage": 1,
+      "epochs": 60,
+      "lr": 0.001,
+      "head_lr": 0.003,
+      "schedule_epochs": 90
+    },
+    {
+      "stage": 2,
+      "epochs": 120,
+      "lr": 0.003,
+      "head_lr": 0.006,
+      "schedule_epochs": 120
+    },
+    {
+      "stage": 3,
+      "epochs": 120,
+      "lr": 0.003,
+      "head_lr": 0.006,
+      "schedule_epochs": 120
+    }
+  ],
+  "response_regularization": {
+    "mode": "history",
+    "beta": 1.0
+  },
+  "input_channels": 145,
+  "hsi_channels": 144,
+  "classifier": {
+    "type": "cosine_prototype",
+    "scale": 30.0
+  },
+  "input_format": "preprocessed_npy",
+  "deterministic_algorithms": true,
+  "prototype_calibration": {
+    "epochs": 100,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "batch_size": 256,
+    "samples_per_class": 256,
+    "feature_batch_size": 64,
+    "shrinkage": 0.1,
+    "jitter_scale": 0.0001,
+    "jitter_floor": 1e-06,
+    "seed": 31993
+  },
+  "replay_memory": {
+    "max_samples": 20,
+    "selection": "nearest_class_center"
+  },
+  "training_convergence": {
+    "checks": 4,
+    "loss_atol": 0.015,
+    "loss_rtol": 0.03,
+    "oa_tolerance_pp": 1.0,
+    "tail_lr_ratio": 0.05
+  },
+  "input_standardization": "base_channel_zscore",
+  "prototype_readout": {
+    "type": "soft_two_center",
+    "temperature": 0.05
+  },
+  "missing_aware_history": {
+    "gamma": 1.0,
+    "eps": 1e-06,
+    "qr_init": false,
+    "statistics_batch_size": 4,
+    "response_scope": "pool",
+    "gap_rule": "probability_margin"
+  },
+  "view_routing": "exclusive",
+  "expert_profile": "historical_relu",
+  "gaussian_margin": {
+    "weight": 0.25,
+    "margin_logits": 1.5,
+    "pseudo_per_class": 32,
+    "seed": 31993,
+    "calibration_loss": "ce_only"
+  },
+  "missing_protocol": {
+    "mask_seed": 1993,
+    "both_ratio": 0.5
+  },
+  "cases": {
+    "50_both": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    },
+    "50_missing_hsi": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    },
+    "50_missing_lidar": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    },
+    "70_both": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    },
+    "70_missing_hsi": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    },
+    "70_missing_lidar": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    },
+    "90_both": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 85.33333333333333
+    },
+    "90_missing_hsi": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    },
+    "90_missing_lidar": {
+      "beta_joint": 1.3333333333333333,
+      "beta_modality": 2.6666666666666665
+    }
+  }
+}
